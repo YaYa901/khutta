@@ -1,4 +1,5 @@
 import express from 'express';
+import { loadEnvFile } from './src/env.js';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -22,6 +23,8 @@ import {
   privacyPage,
   notFoundPage,
 } from './src/views.js';
+
+loadEnvFile();
 
 const here = dirname(fileURLToPath(import.meta.url));
 const CAIRO = 'Africa/Cairo';

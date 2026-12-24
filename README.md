@@ -39,7 +39,7 @@
 
 ```bash
 npm install
-cp .env.example .env        # اختياري: عدّل PORT أو DATABASE_URL
+cp .env.example .env        # اختياري: السيرفر بيقرا .env لو موجود
 npm start                   # http://localhost:3000
 npm test
 npm run seed                # بيانات تجريبية للتطوير فقط (بترفض تشتغل لو NODE_ENV=production)
@@ -54,7 +54,7 @@ npm run seed                # بيانات تجريبية للتطوير فقط 
 | `PORT` | `3000` | بورت السيرفر |
 | `DATABASE_URL` | `file:./data/khutta.db` | مسار SQLite أو رابط libSQL بعيد |
 | `DATABASE_AUTH_TOKEN` | فاضي | توكن libSQL لو القاعدة بعيدة |
-| `NODE_ENV` | فاضي | لو `production` بيشغّل كوكيز `Secure` وبيمنع السكربت التجريبي |
+| `NODE_ENV` | فاضي | لو `production` بيشغّل كوكيز `Secure` (لازم HTTPS) وبيمنع السكربت التجريبي. سيبه فاضي محلياً |
 
 فيه `Dockerfile` جاهز (بيشغّل `node server.js` على البورت اللي تحدده المنصة).
 
